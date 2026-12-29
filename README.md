@@ -21,3 +21,9 @@ Run `npm ci` and `npm run dev` from this directory. Both `/` and `/index.html` l
 - `npm run preview` serves the web build.
 - `npm run test:browser` tests the built game and audio in Chrome. Run the build first.
 - `npm run test:site` checks the search metadata, social preview and a playable race at the same path as GitHub Pages. Use `npm run test:site -- --live` to test the published game.
+
+## Publishing
+
+The [Pages workflow](.github/workflows/pages.yml) tests and builds each push to the public `main` branch. Only `dist/` goes to GitHub Pages. The offline file, trailers and editable assets stay in the repository.
+
+The canonical game URL is [https://solomon-mithra.github.io/hexflight/](https://solomon-mithra.github.io/hexflight/). The build creates [the sitemap](https://solomon-mithra.github.io/hexflight/sitemap.xml) from that URL.
