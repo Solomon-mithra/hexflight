@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hexflight | 3D Broom Racing in Starfall Gorge</title>
+<meta name="description" content="Race six rivals through Starfall Gorge in Hexflight, a free 3D broom racing game. Dodge tornadoes, cast spells and outrun a dragon in your browser.">
+<link rel="canonical" href="https://solomon-mithra.github.io/hexflight/">
+<link rel="sitemap" type="application/xml" href="https://solomon-mithra.github.io/hexflight/sitemap.xml">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314111e'/%3E%3Cpath d='M32 6L37 23 60 15 50 27 39 30 32 56 25 30 14 27 4 15 27 23Z' fill='%23efd29c'/%3E%3C/svg%3E">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#14111e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hexflight">
+<meta property="og:title" content="Hexflight · Starfall Gorge">
+<meta property="og:description" content="Six rivals, one dragon and a 3.2 km broom race. Fly the gorge and cast spells for free in your browser.">
+<meta property="og:url" content="https://solomon-mithra.github.io/hexflight/">
+<meta property="og:image" content="https://solomon-mithra.github.io/hexflight/hexflight-share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cassian flies a broom over a stone bridge beneath the Hexflight logo in Starfall Gorge.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hexflight · Starfall Gorge">
+<meta name="twitter:description" content="Race six riders, dodge tornadoes and cast spells in a free 3D broom race. Play in your browser.">
+<meta name="twitter:image" content="https://solomon-mithra.github.io/hexflight/hexflight-share.jpg">
+<meta name="twitter:image:alt" content="Cassian flies a broom over a stone bridge beneath the Hexflight logo in Starfall Gorge.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Hexflight",
+  "alternateName": "Hexflight: Starfall Gorge",
+  "url": "https://solomon-mithra.github.io/hexflight/",
+  "image": "https://solomon-mithra.github.io/hexflight/hexflight-share.jpg",
+  "description": "Race six computer-controlled rivals on broomsticks through Starfall Gorge. Collect spell charges, dodge lightning and fight for first place.",
+  "genre": ["Racing", "Fantasy"],
+  "gamePlatform": "Web browser",
+  "playMode": "https://schema.org/SinglePlayer",
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:#21241f;color:#fffae9;font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow:hidden;user-select:none}
+:root{--x:clamp(20px,3.1vw,66px);--y:clamp(20px,4.2vh,65px);--gold:#efd29c}
+#world,#rim,#load{position:fixed;inset:0;width:100%;height:100%}
+#world{cursor:grab;touch-action:none}
+#world:active{cursor:grabbing}
+#rim{pointer-events:none;background:linear-gradient(#15160e39,transparent 17%,transparent 73%,#10170f79),radial-gradient(ellipse at center,transparent 56%,#0d0e132b 110%)}
+#load{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px max(13vh,50px);text-align:center;background:linear-gradient(#1612265e,#140f1e40 40%,#0c0d18bf),var(--landscape,none) center/cover #151b19;color:#ffebbd;font:700 clamp(12px,2vh,20px) Royal,Georgia,serif;letter-spacing:.19em;text-shadow:0 2px 4px #12090a;z-index:8}
+#load p{max-width:36em;margin:.7em 0 0;font:400 clamp(14px,2vh,18px)/1.4 Georgia,serif;letter-spacing:normal;color:#fff5dc;text-wrap:balance}
+#load::after{content:"";width:min(60vw,294px);height:2px;margin-top:15px;background:linear-gradient(90deg,transparent,#c59866 35%,#ffe8ad,#c59866 65%,transparent)}
+@media(prefers-reduced-motion:no-preference){#load::after{animation:shine 1.2s ease-in-out infinite alternate}@keyframes shine{from{opacity:.45;transform:scaleX(.66)}}}
+.lobby #crest{z-index:9}
+header,nav,aside,#help,#pause,#notice,#touch{position:fixed;text-shadow:0 1px 5px #120e0bbf;transition:opacity .3s}
+header{top:var(--y);left:var(--x);display:flex;align-items:center;gap:11px;pointer-events:none;text-align:center}
+header svg{width:46px;color:var(--gold);filter:drop-shadow(0 2px 3px #221d1380)}
+header b{display:block;font:500 19px Georgia,serif;letter-spacing:4.3px}
+header small{display:block;margin-top:4px;font-size:9px;letter-spacing:3.1px;color:#ffedcb}
+nav{right:var(--x);top:var(--y);display:flex;gap:9px}
+button{border:1px solid #fff5d953;background:#181d1b59;backdrop-filter:blur(10px);color:inherit;min-height:42px;min-width:42px;display:flex;justify-content:center;align-items:center;border-radius:32px;cursor:pointer;font:500 13px -apple-system,BlinkMacSystemFont,sans-serif;transition:background .15s}
+button:hover{background:#151a1acc}button:focus-visible{outline:2px solid #ffd375;outline-offset:4px}
+button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.6}
+aside small{font-size:10px;letter-spacing:1.8px;color:#fff0d3;font-weight:600}
+aside{bottom:var(--y);right:var(--x);display:flex;align-items:flex-end;text-align:right;gap:25px}
+aside b{font:30px Georgia,serif;font-variant-numeric:tabular-nums}
+aside small{display:block;text-transform:uppercase;margin-bottom:7px;color:var(--gold)}
+aside div+div{border-left:1px solid #f6e9c960;padding-left:25px}
+aside i{font-size:15px;font-style:normal}
+#help{pointer-events:none;opacity:.58;left:50%;bottom:calc(var(--y) + 4px);transform:translateX(-50%);font-size:12px;display:flex;align-items:center;gap:14px;white-space:nowrap}
+kbd{display:inline-block;padding:4px 6px;min-width:24px;text-align:center;border-radius:5px;border:1px solid #fff6df79;background:#191c194d;margin-right:4px;font:500 12px -apple-system,BlinkMacSystemFont,sans-serif}
+#help span{display:flex;align-items:center;gap:1px}
+#notice{top:17%;text-align:center;left:50%;transform:translateX(-50%);font:17px Georgia,serif;letter-spacing:1px;opacity:0;pointer-events:none}
+#pause{top:20%;left:50%;transform:translateX(-50%);display:flex;gap:16px;align-items:center;padding:9px 10px 9px 22px;background:#141711ab;backdrop-filter:blur(18px);border-radius:60px;border:1px solid #fff6dc4d;white-space:nowrap}
+#pause span{font:17px Georgia,serif}#pause button{padding:0 18px;background:#f1d7a6;color:#131612}
+#touch{display:none;opacity:.68;bottom:calc(var(--y) + 90px);left:var(--x);right:var(--x);justify-content:space-between;align-items:flex-end;pointer-events:none}
+#stick,#fast{pointer-events:auto;touch-action:none;border-radius:50%;border:1px solid #fff7e15c;background:#121a163d;display:grid;place-items:center}
+#stick{width:116px;height:116px}#stick i{width:44px;height:44px;background:#fff3d980;border-radius:50%}
+#fast{width:73px;height:73px}#fast:active{background:#ebc480ab}
+#fast svg{width:28px;height:28px}
+[hidden],.clean main,.clean #rim{display:none!important}
+@media(max-width:1070px){#help{font-size:11px;gap:8px}#help kbd{font-size:11px;min-width:20px;padding:3px 4px}aside{gap:12px}aside div+div{padding-left:12px}aside b{font-size:22px}}
+@media(max-width:400px){#help{display:grid;grid-template-columns:auto auto;gap:4px 14px}}
+@media(pointer:coarse){#help{display:none}#touch{display:flex}}
+main:has(#pause:not([hidden])) #help{opacity:.88}
+#touch:active{opacity:1}
+@media(max-width:670px),(max-height:510px){header svg{width:33px}header{gap:7px}header b{font-size:14px;letter-spacing:2px}header small{font-size:7px;letter-spacing:2px}aside{gap:13px}aside b{font-size:20px}aside div+div{padding-left:13px}aside small{font-size:8px}#touch{bottom:84px}#stick{width:90px;height:90px}#fast{width:62px;height:62px}}
+#motion{position:fixed;z-index:1;left:var(--x);top:calc(var(--y) + 68px);background:linear-gradient(115deg,#0b1619e6,#0d1517bf);color:#fff8e9;backdrop-filter:blur(13px);border:1px solid #efddba42;border-radius:15px;width:245px;padding:14px 15px;box-shadow:0 6px 24px #0a100a2b;font-size:12px}
+#motion .row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#motion h2{font:18px Georgia,serif;margin:0}
+#motion button{min-width:45px;min-height:28px;padding:0 9px;font-size:12px}
+#motion output{font-variant-numeric:tabular-nums}
+#motion em{color:#ead6b4;font-style:normal}
+#motion .axis{color:#d5d6c9;font-size:11px;margin-top:12px}
+#trace{width:100%;height:77px;display:block;margin:4px 0 8px}
+#motion .key{font-size:11px;margin-top:5px}
+#motion .key b{font-weight:500;display:flex;align-items:center;gap:5px}
+#motion .key b:before{content:"";width:7px;height:7px;border-radius:50%;display:inline-block;background:currentColor}
+#motion p{margin:12px 0 0;color:#dedbce;line-height:1.42;font-size:11px}
+#motion .angles{border-top:1px solid #f6eaca38;margin-top:12px;padding-top:10px}
+#slow[aria-pressed=true]{color:#1d1a15;background:#edd4a0}
+@media(max-width:830px){#motion{top:calc(var(--y) + 57px);transform:scale(.82);transform-origin:top left}}
+@media(max-height:510px){#motion{transform:scale(.74)}#motion p{display:none}}
+@media(max-width:374px){header svg{display:none}nav{gap:4px}}
+#signal{position:fixed;top:calc(var(--y) + 55px);left:50%;transform:translateX(-50%);padding:7px 24px;white-space:nowrap;pointer-events:none;background:linear-gradient(90deg,transparent,#0e181be0 24%,#0e181be0 76%,transparent);color:#fff4bf;font:600 12px/1.35 -apple-system,sans-serif;letter-spacing:1.8px;text-transform:uppercase;text-shadow:0 1px 5px #000}
+#signal[data-kind=tree]{color:#ffc088}#signal[data-kind=bolt]{color:#f4c5ff}
+#signal[data-kind=hit]{color:#ff977e}
+#impact{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse, transparent 48%,#ae300ea6)}
+#motion{top:calc(var(--y) + 76px)}
+
+@media(max-width:670px){nav{gap:5px}button{min-width:37px;min-height:37px}#signal{top:calc(var(--y) + 74px);font-size:11px}}
+@media(max-width:408px){header svg{display:none}header b{font-size:13px}header small{letter-spacing:1px}nav{gap:3px}}
+@media(max-width:313px){header{display:none}}
+#spells{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--y);display:flex;align-items:center;gap:10px;white-space:nowrap}
+#spells button{touch-action:manipulation;padding:0 13px;gap:6px;background:#10141cc2;border-color:#fff3d980;min-height:40px}
+#spells button:hover{background:#303845eb}
+#spells b{font-size:11px;opacity:.85}
+#spells svg{width:18px;height:20px;stroke:#98f4ff;fill:#61dfff44}
+#ward svg{stroke:#ffd079;fill:#ffbe5022}
+#spells[data-empty] button{opacity:.64}
+#stock{display:flex;gap:6px;filter:drop-shadow(0 1px 4px #000)}
+#stock i{width:11px;height:11px;transform:rotate(45deg);border:1px solid #d7fff1;background:#061519b8;transition:background .17s,box-shadow .19s,transform .21s}
+#stock .lit{background:#99fff1;box-shadow:0 0 10px #4bffdd,inset 0 0 0 2px #33b7a6;transform:rotate(135deg) scale(1.12)}
+#spells button.active{background:#a87725bd;box-shadow:0 0 12px #f4ce7680}
+#spells:not([hidden])~#help{bottom:calc(var(--y) + 53px)}
+@media(max-width:760px),(pointer:coarse){#spells button{font-size:11px;gap:4px;padding:0 10px}#spells{gap:8px}#spells b{display:none}}
+@media(max-width:620px){#spells{bottom:calc(var(--y) + 60px)}#spells:not([hidden])~#help{bottom:calc(var(--y) + 108px)}#spells button{min-height:38px}}
+@media(pointer:coarse) and (max-width:620px){#touch{bottom:calc(var(--y) + 110px)}}
+@media(max-height:455px){#spells{bottom:12px}#spells span,#spells b{display:none}#touch{bottom:calc(var(--y) + 48px)}}
+#raceAction{position:fixed;left:50%;bottom:max(19%,calc(var(--y) + 93px));transform:translateX(-50%);text-align:center;text-shadow:0 2px 8px #111}
+#raceAction button{padding:0 21px;background:#f8d797;color:#2a231a;border-color:#ffedc9;gap:12px;font-weight:650;margin:auto}
+#raceAction button:hover{background:#ffe5b8}
+#rival svg{stroke:#ffb596;fill:none}
+#signal[data-kind=incoming]{color:#ffdab4;background:linear-gradient(90deg,transparent,#471908ec 19%,#471908ec 81%,transparent);border-image:linear-gradient(90deg,transparent,#ef9550,transparent) 1;border-block:1px solid}
+@media(max-width:440px){#signal{font-size:10px;letter-spacing:1.1px;padding-inline:14px}}
+@media(max-width:405px){#pause span{display:none}#pause{padding-left:10px;gap:9px}}
+@media(max-width:810px){#raceAction{bottom:31%}}
+@media(max-width:375px){#spells{gap:5px}#spells button{padding:0 7px}#stock{gap:4px}#stock i{width:9px;height:9px}}
+#spells button b{display:inline-grid;place-items:center;min-width:22px;height:23px;padding:0 4px;margin-left:4px;line-height:1;border-radius:4px;border:1px solid #c2b6a5;border-bottom:3px solid #877c73;background:linear-gradient(#fff8e4,#b8b2a6);box-shadow:inset 0 0 0 1px #fff7d67d,0 2px 2px #0008;color:#211c1c;text-shadow:0 1px #fffa;font:800 12px Georgia,serif;opacity:1}
+#spells[data-empty] button{opacity:.84}
+#spells button:active b,#spells button.active b{transform:translateY(2px);background:#ffcf81;border-bottom-width:1px}
+@media(max-width:740px){#spells button{padding-inline:8px}#spells button b{min-width:18px;height:19px;font-size:11px;margin:0}}
+@media(max-width:446px){#spells button svg{display:none}#spells button{padding-inline:6px}}
+@media(max-width:325px){#spells button b{display:none}}
+/* Dock the spells beside the readouts when a centred bar cannot clear them. */
+@media(min-width:621px) and (max-width:865px){#spells{left:var(--x);transform:none}}
+@media(max-height:455px) and (max-width:620px){
+ #spells{left:var(--x);transform:none;bottom:var(--y)}
+ #spells button b{display:none}
+ #spells button svg{display:block}
+ #spells:not([hidden])~#help{bottom:calc(var(--y) + 50px)}
+ #touch{bottom:calc(var(--y) + 48px)}
+ aside{gap:12px}aside b{font-size:23px}aside small{font-size:9px}
+ aside div+div{padding-left:12px}
+}
+@media(max-height:455px) and (max-width:400px){
+ #spells{left:50%;transform:translateX(-50%);bottom:calc(var(--y) + 50px)}
+ #spells:not([hidden])~#help{bottom:calc(var(--y) + 98px)}
+ #touch{bottom:calc(var(--y) + 98px)}
+}
+header,aside{opacity:.8}
+#raceStrip,nav,#spells{opacity:.88;transition:opacity .18s}
+nav:is(:hover,:focus-within),#spells:is(:hover,:focus-within,:has(.active)){opacity:1}
+/* Keep the instrument layout ready behind the entrance so the first
+   steering frame does not have to resize the strip and all its fonts. */
+.flyby main>:not(#pause){visibility:hidden;opacity:0!important}
+</style></head>
+<body><canvas id="world" aria-label="Cassian racing through Starfall Gorge" aria-describedby="raceGuide">
+<p id="raceGuide">Hexflight is a free 3D broom racing game. Race six rivals through Starfall Gorge, fly through gates to charge spells and dodge lightning and tornadoes. Steer with the arrow keys or the touch stick. Press Space to boost, X to attack, E to shatter an obstacle and Q to shield yourself.</p>
+</canvas>
+<div id="rim"></div>
+<main>
+<h1 id="crest" aria-label="Hexflight · Starfall Gorge"><small>STARFALL GORGE</small> Hexflight</h1>
+<header>
+<svg viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M28 1L32 16 54 8 45 18 34 21 28 42 22 21 11 18 2 8 24 16Z"/><path d="M11 18L19 27 23 28M45 18L37 27 33 28M28 12L25 20 28 31 31 20Z" fill="currentColor"/></svg>
+<div><b>Hexflight</b><small id="location">STARFALL GORGE</small></div></header>
+<output id="signal" hidden></output><div id="impact"></div>
+<nav>
+<button id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M4 15V20H9M15 20H20V15"/></svg></button>
+<button id="toggle" title="Pause or resume (P)" aria-label="Pause"><svg viewBox="0 0 24 24" style="stroke-width:3"><path d="M8 6V18M16 6V18"/></svg></button>
+</nav>
+<div id="motion" hidden>
+<div class="row"><h2>Flight motion</h2><button id="slow" title="Toggle quarter speed (T)" aria-label="Quarter speed" aria-pressed="false">1×</button></div>
+<div class="row axis"><span>Lateral response</span><span>Last 3 s</span></div>
+<canvas id="trace" width="432" height="154" aria-label="Steering, coat and hair spring response over time"></canvas>
+<div class="row key"><b style="color:#fce4af">Steering</b><b style="color:#86d4d0">Coat</b><b style="color:#eba7a9">Hair</b></div>
+<div class="row angles"><span><em>Bank</em> <output id="bank">0°</output></span><span><em>Pitch</em> <output id="pitch">0°</output></span></div>
+<p>Reverse direction to see how long each spring takes to settle. Press T for quarter speed.</p>
+</div>
+<aside><div><small>Height</small><b id="height">38</b> <i>m</i></div><div><small>Distance</small><b id="dist">0.00</b> <i>km</i></div></aside>
+<div id="spells">
+<button id="strike" title="Fulminara · Break the next obstacle (E)" aria-label="Cast lightning"><svg viewBox="0 0 24 24"><path d="M15 1L4 14h7l-2 9 11-13h-7Z"/></svg><span>Shatter</span><b>E</b></button>
+<button id="rival" title="Fire at a rival (X)" aria-label="Attack a rival"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg><span>Attack</span><b>X</b></button>
+<output id="stock" aria-label="Spell charges" title="Clear a gate to gain a spell charge"><i></i><i></i><i></i></output>
+<button id="ward" title="Aegoria · Block one hit for 3.3 seconds (Q)" aria-label="Cast ward"><svg viewBox="0 0 24 24"><path d="M3 5L12 2 21 5V12Q20 18 12 22Q4 18 3 12Z M12 7L14 12 12 16 10 12Z"/></svg><span>Ward</span><b>Q</b></button>
+</div>
+<div id="help"><span><kbd>←</kbd><kbd>→</kbd> Steer</span><span><kbd>↑</kbd><kbd>↓</kbd> Climb / dive</span><span><kbd>Space</kbd> Boost</span><span><kbd>Shift</kbd> Brake</span></div>
+<div id="touch"><div id="stick"><i></i></div><button id="fast" aria-label="Boost"><svg viewBox="0 0 24 24"><path d="M5 12L12 5 19 12M5 19L12 12 19 19"/></svg></button></div>
+<div id="notice"></div>
+<div id="pause" hidden><span>Race paused</span><button id="restart">Restart</button><button id="resume">Resume</button></div>
+<div id="raceAction" hidden><button id="launch"><span>Play</span></button></div>
+</main>
+<div id="load" role="status">
+<span>Loading Hexflight</span>
+<p>Race six broom riders through Starfall Gorge. Fly through gates to charge your spells and dodge the storm.</p>
+<noscript><style>#load span,#load::after{display:none}</style><p>To play Hexflight, enable JavaScript and reload in a browser with WebGL 2.</p></noscript>
+</div>
+<script type="module" src="./flight/app.mjs"></script></body></html>

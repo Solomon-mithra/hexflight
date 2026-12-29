@@ -1,0 +1,25 @@
+{
+  "name": "hexflight",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node art/cassian-review/bundle.mjs --dist",
+    "preview": "vite preview",
+    "progress": "node scripts/progress.mjs",
+    "test": "cd art/cassian-review/flight && node --test --test-concurrency=1 test.mjs race-test.mjs pack-test.mjs dive-test.mjs hazard-test.mjs route-test.mjs entry-test.mjs outro-test.mjs mantle-test.mjs",
+    "test:browser": "cd art/cassian-review && node flight/presentation-test.mjs && node flight/dragon-test.mjs && node flight/audio-test.mjs",
+    "test:site": "node scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/unifrakturmaguntia": "^6.0.0",
+    "meshoptimizer": "1.1.1",
+    "three": "^0.188.0"
+  }
+}

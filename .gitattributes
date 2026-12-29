@@ -1,0 +1,2 @@
+# The standalone game embeds models, sound and vendor shaders. Review its source instead.
+/index.html -diff linguist-generated=true
